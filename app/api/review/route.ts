@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const { prompt } = body;
 
-    console.log("✅ API route hit, prompt length:", prompt?.length);
+    // console.log("✅ API route hit, prompt length:", prompt?.length);
 
     if (!prompt || typeof prompt !== "string") {
       console.log("❌ Missing or invalid prompt");
@@ -55,17 +55,17 @@ export async function POST(req: NextRequest) {
     }
 
     if (prompt.length > 50000) {
-      console.log("❌ Prompt too large");
+      console.error("❌ Prompt too large");
       return new Response("Code too large (max 50k chars)", { status: 413 });
     }
 
     const apiKey = process.env.GOOGLE_GENERATIVE_AI_API_KEY;
-    console.log(
-      "🔑 API key present:",
-      !!apiKey,
-      "| starts with:",
-      apiKey?.slice(0, 8),
-    );
+    // console.log(
+    //   "🔑 API key present:",
+    //   !!apiKey,
+    //   "| starts with:",
+    //   apiKey?.slice(0, 8),
+    // );
 
     const result = await streamText({
       model: google("gemini-2.5-flash"),
@@ -74,14 +74,14 @@ export async function POST(req: NextRequest) {
     });
 
     // FIX: Removed 'result' from the log to prevent stream corruption
-    console.log("✅ Stream initialized successfully");
+    // console.log("✅ Stream initialized successfully");
 
     return result.toUIMessageStreamResponse();
   } catch (err: unknown) {
     const error = err as Error;
-    console.error("❌ API route error:", error.message);
+    // console.error("❌ API route error:", error.message);
     // FIX: Pass the error object directly instead of JSON.stringify
-    console.error("❌ Full error details:", err);
+    // console.error("❌ Full error details:", err);
 
     return new Response(JSON.stringify({ error: error.message }), {
       status: 500,

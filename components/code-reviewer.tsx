@@ -34,12 +34,6 @@ export function CodeReviewer() {
           },
           
         })
-
-
-      console.error("Review error name:", err.name)
-      console.error("Review error message:", err.message)
-      console.error("Review error cause:", err.cause)
-      console.error("Review error stack:", err.stack)
     },
   })
 
