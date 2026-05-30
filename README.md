@@ -1,6 +1,6 @@
 # AI Code Reviewer
 
-An intelligent code review tool powered by Google Gemini. Paste any code snippet, get instant analysis with scored feedback across security, performance, quality, and more — streamed in real time ([click here to see](https://ai-code-reviewer-nhr4j39wj-saidbeks-projects-f428b9cd.vercel.app/)).
+An intelligent code review tool powered by Google Gemini. Paste any code snippet, get instant analysis with scored feedback across security, performance, quality, and more — streamed in real time ([click here to see](https://ai-code-reviewer-chi-livid.vercel.app)).
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)
 ![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-latest-black)
