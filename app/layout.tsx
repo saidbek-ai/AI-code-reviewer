@@ -1,30 +1,48 @@
-import { Geist, Geist_Mono } from "next/font/google"
+import type { Metadata } from "next";
+// import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
+import "./global.css"
 
-import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
+// const geistSans = Geist({
+//   variable: "--font-geist-sans",
+//   subsets: ["latin"],
+// });
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'})
+// const geistMono = Geist_Mono({
+//   variable: "--font-geist-mono",
+//   subsets: ["latin"],
+// });
 
-const fontMono = Geist_Mono({
+const fontSans = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans", // This creates a CSS variable called --font-sans
+});
+
+// Optional: Configure a monospace font for code blocks
+const fontMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
-})
+});
+
+export const metadata: Metadata = {
+  title: "CodeReview AI — Powered by Gemini",
+  description:
+    "Instant AI-powered code reviews using Google Gemini and the Vercel AI SDK",
+};
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode
+  children: React.ReactNode;
 }>) {
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", geist.variable)}
+      className={`${fontMono.variable} ${fontSans.variable} h-full antialiased`}
     >
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
+      <body className="min-h-screen bg-background antialiased overflow-hidden">
+        {children}
       </body>
     </html>
-  )
+  );
 }
